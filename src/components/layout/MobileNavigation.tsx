@@ -5,7 +5,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { Menu, User, X } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
-import { mainNav } from "@/lib/data/site";
+import { mainNav, moreNav } from "@/lib/data/site";
 import { buttonVariants } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 
@@ -16,7 +16,7 @@ export function MobileNavigation({ isAuthenticated = false }: { isAuthenticated?
   const tSwitcher = useTranslations("localeSwitcher");
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-expanded={open}
@@ -42,7 +42,7 @@ export function MobileNavigation({ isAuthenticated = false }: { isAuthenticated?
         </div>
         <nav aria-label="Mobile">
           <ul className="space-y-1 px-4 py-5">
-            {mainNav.map((item) => (
+            {[...mainNav, ...moreNav].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

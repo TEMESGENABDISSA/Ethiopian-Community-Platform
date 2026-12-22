@@ -22,22 +22,28 @@ export const siteConfig = {
     "https://play.google.com/store/apps/details?id=com.smunicent.app",
 };
 
+// Primary header nav — kept short so it fits without overflow.
 export const mainNav = [
   { key: "home", href: "/" },
-  { key: "cities", href: "/cities" },
   { key: "communities", href: "/communities" },
-  { key: "culture", href: "/culture" },
+  { key: "jobs", href: "/jobs" },
   { key: "events", href: "/events" },
   { key: "businesses", href: "/businesses" },
-  { key: "promotions", href: "/promotions" },
+  { key: "culture", href: "/culture" },
+  { key: "cities", href: "/cities" },
   { key: "about", href: "/about" },
+] as const;
+
+// Secondary links — footer + mobile menu only.
+export const moreNav = [
+  { key: "promotions", href: "/promotions" },
   { key: "guidelines", href: "/community-guidelines" },
   { key: "waitlist", href: "/waitlist" },
   { key: "contact", href: "/contact" },
 ] as const;
 
 export const footerNav = {
-  navigate: mainNav,
+  navigate: [...mainNav, ...moreNav],
   safetyLegal: [
     { key: "guidelines", href: "/community-guidelines" },
     { key: "safety", href: "/safety" },

@@ -20,7 +20,7 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <Logo />
-        <DesktopNavigation className="hidden md:block" />
+        <DesktopNavigation className="hidden xl:block" />
         <div className="flex items-center gap-2">
           <LocaleSwitcher />
           {user && (
@@ -68,7 +68,7 @@ export async function SiteHeader() {
           </Link>
           <Link
             href="/cities"
-            className={buttonVariants({ size: "sm", className: "max-md:hidden" })}
+            className={buttonVariants({ size: "sm", className: "max-xl:hidden" })}
           >
             {t("joinYourCity")}
           </Link>

@@ -10,12 +10,12 @@ export async function DesktopNavigation({
   const t = await getTranslations("nav");
   return (
     <nav aria-label="Primary" className={className}>
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center gap-0.5">
         {mainNav.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="rounded-lg px-2.5 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               {t(item.key)}
             </Link>
