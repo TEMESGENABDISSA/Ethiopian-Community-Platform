@@ -1,0 +1,81 @@
+import Link from "next/link";
+import { Logo } from "@/components/branding/Logo";
+import { footerNav, siteConfig } from "@/lib/data/site";
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: readonly { label: string; href: string }[];
+}) {
+  return (
+    <div>
+      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+      <ul className="mt-3 space-y-2">
+        {links.map((link) => (
+          <li key={link.href + link.label}>
+            <Link
+              href={link.href}
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-card">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
+          <div>
+            <Logo />
+            <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
+              {siteConfig.tagline}
+            </p>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+              {siteConfig.description}
+            </p>
+          </div>
+          <FooterColumn title="Navigate" links={footerNav.navigate} />
+          <FooterColumn title="Safety & Legal" links={footerNav.safetyLegal} />
+          <div>
+            <h3 className="text-sm font-semibold text-foreground">Contact</h3>
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+              <li>
+                <a href={siteConfig.phoneHref} className="hover:text-foreground">
+                  {siteConfig.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${siteConfig.emails.info}`} className="hover:text-foreground">
+                  {siteConfig.emails.info}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${siteConfig.emails.safety}`} className="hover:text-foreground">
+                  {siteConfig.emails.safety}
+                </a>
+              </li>
+              <li className="pt-1 leading-6">
+                {siteConfig.address.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground">
+          © 2026 {siteConfig.legalName}. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+}
