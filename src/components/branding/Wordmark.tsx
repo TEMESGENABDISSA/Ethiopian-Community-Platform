@@ -5,9 +5,11 @@
 export function Wordmark({
   className,
   compact = false,
+  onDark = false,
 }: {
   className?: string;
   compact?: boolean;
+  onDark?: boolean;
 }) {
   return (
     <span
@@ -15,8 +17,8 @@ export function Wordmark({
         compact ? "text-base tracking-[0.2em]" : "text-lg tracking-[0.18em]"
       } ${className ?? ""}`}
     >
-      <span className="text-foreground">Smuni</span>
-      <span className="text-primary">cent</span>
+      <span className={onDark ? "text-white" : "text-foreground"}>Smuni</span>
+      <span className={onDark ? "text-gold" : "text-primary"}>cent</span>
     </span>
   );
 }

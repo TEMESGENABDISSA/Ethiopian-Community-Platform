@@ -1,6 +1,7 @@
 import { Link } from "@/lib/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/branding/Logo";
+import { EthiopianPattern } from "@/components/features/EthiopianPattern";
 import { footerNav, siteConfig } from "@/lib/data/site";
 
 async function FooterColumn({
@@ -15,13 +16,13 @@ async function FooterColumn({
   const t = await getTranslations(namespace);
   return (
     <div>
-      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+      <h3 className="text-sm font-semibold text-white">{title}</h3>
       <ul className="mt-3 space-y-2">
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="text-sm text-emerald-100/70 transition-colors hover:text-gold"
             >
               {t(link.key)}
             </Link>
@@ -36,15 +37,16 @@ export async function SiteFooter() {
   const t = await getTranslations("footer");
   const tCommon = await getTranslations("common");
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+    <footer className="relative overflow-hidden bg-[#0b2417] text-emerald-50">
+      <EthiopianPattern className="text-gold" opacity={0.07} />
+      <div className="relative mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
           <div>
-            <Logo />
-            <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
+            <Logo onDark />
+            <p className="mt-3 max-w-xs text-sm leading-6 text-emerald-100/70">
               {tCommon("tagline")}
             </p>
-            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+            <p className="mt-4 text-sm leading-6 text-emerald-100/70">
               {siteConfig.description}
             </p>
           </div>
@@ -59,22 +61,20 @@ export async function SiteFooter() {
             namespace="footer"
           />
           <div>
-            <h3 className="text-sm font-semibold text-foreground">
-              {t("contact")}
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <h3 className="text-sm font-semibold text-white">{t("contact")}</h3>
+            <ul className="mt-3 space-y-2 text-sm text-emerald-100/70">
               <li>
-                <a href={siteConfig.phoneHref} className="hover:text-foreground">
+                <a href={siteConfig.phoneHref} className="transition-colors hover:text-gold">
                   {siteConfig.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${siteConfig.emails.info}`} className="hover:text-foreground">
+                <a href={`mailto:${siteConfig.emails.info}`} className="transition-colors hover:text-gold">
                   {siteConfig.emails.info}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${siteConfig.emails.safety}`} className="hover:text-foreground">
+                <a href={`mailto:${siteConfig.emails.safety}`} className="transition-colors hover:text-gold">
                   {siteConfig.emails.safety}
                 </a>
               </li>
@@ -88,7 +88,7 @@ export async function SiteFooter() {
             </ul>
           </div>
         </div>
-        <div className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground">
+        <div className="mt-10 border-t border-white/10 pt-6 text-sm text-emerald-100/60">
           © 2026 {siteConfig.legalName}. {t("copyright")}
         </div>
       </div>

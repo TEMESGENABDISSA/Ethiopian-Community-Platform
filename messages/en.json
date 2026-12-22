@@ -98,7 +98,19 @@
     "appStore": "Download for iPhone",
     "appStoreNote": "Available on the App Store",
     "playStore": "Download for Android",
-    "playStoreNote": "Available on Google Play"
+    "playStoreNote": "Available on Google Play",
+    "heroEyebrow": "Ethiopian Community Platform",
+    "heroCtaSecondary": "Explore Communities",
+    "chipCommunity": "Community",
+    "chipExplore": "Explore",
+    "statCities": "Cities",
+    "statActiveCities": "Active now",
+    "statLanguages": "Languages",
+    "statLanguagesValue": "EN · አማ",
+    "featuresEyebrow": "Platform",
+    "exploreCommunities": "Explore all communities",
+    "missionEyebrow": "Our mission",
+    "appEyebrow": "Smunicent App"
   },
   "cities": {
     "title": "Find your city community",

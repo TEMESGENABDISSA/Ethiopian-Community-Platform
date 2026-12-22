@@ -14,23 +14,26 @@ export function CityCard({ city }: { city: City }) {
   const actionHref = active ? joinHref(city) : waitlistHref(city);
 
   return (
-    <Card className="group flex flex-col overflow-hidden p-0 transition-shadow hover:shadow-raised">
-      <CityArtwork name={city.name} className="h-36 w-full rounded-none" />
+    <Card className="group flex flex-col overflow-hidden p-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-raised">
+      <div className="relative">
+        <CityArtwork
+          name={city.name}
+          className="h-40 w-full rounded-none transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent" />
+        <Badge
+          variant={active ? "success" : "secondary"}
+          className="absolute left-3 top-3 shadow-sm backdrop-blur"
+        >
+          {active ? t("activeBadge") : t("comingSoonBadge")}
+        </Badge>
+        <h3 className="absolute bottom-3 left-4 text-xl font-bold text-white drop-shadow">
+          {city.name}
+        </h3>
+      </div>
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 className="text-lg font-semibold text-foreground">
-              {city.name}
-            </h3>
-            <p className="mt-0.5 text-sm text-muted-foreground">
-              {city.country}
-            </p>
-          </div>
-          <Badge variant={active ? "success" : "secondary"}>
-            {active ? t("activeBadge") : t("comingSoonBadge")}
-          </Badge>
-        </div>
-        <p className="mt-3 text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground">{city.country}</p>
+        <p className="mt-1 text-sm text-muted-foreground">
           {active && city.members
             ? t("approxMembers", { count: city.members })
             : t("comingSoon")}
@@ -39,10 +42,7 @@ export function CityCard({ city }: { city: City }) {
           {active ? (
             <Link
               href={actionHref}
-              className={cn(
-                buttonVariants({ size: "sm" }),
-                "w-full",
-              )}
+              className={cn(buttonVariants({ size: "sm" }), "w-full")}
             >
               {t("join")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

@@ -13,9 +13,11 @@
 export function Emblem({
   className,
   title = "Smunicent emblem",
+  onDark = false,
 }: {
   className?: string;
   title?: string;
+  onDark?: boolean;
 }) {
   return (
     <svg
@@ -26,12 +28,18 @@ export function Emblem({
       fill="none"
     >
       {/* coin-rim rings */}
-      <circle cx="24" cy="24" r="22" className="stroke-primary" strokeWidth="2.5" />
+      <circle
+        cx="24"
+        cy="24"
+        r="22"
+        className={onDark ? "stroke-gold" : "stroke-primary"}
+        strokeWidth="2.5"
+      />
       <circle
         cx="24"
         cy="24"
         r="19"
-        className="stroke-primary"
+        className={onDark ? "stroke-gold" : "stroke-primary"}
         strokeWidth="1"
         opacity="0.4"
       />
@@ -39,11 +47,16 @@ export function Emblem({
       {/* 8-point star — alternating outer/inner vertices, tips at R=16 */}
       <polygon
         points="24,8 26.5,18 35.3,12.7 30,21.5 40,24 30,26.5 35.3,35.3 26.5,30 24,40 21.5,30 12.7,35.3 18,26.5 8,24 18,21.5 12.7,12.7 21.5,18"
-        className="fill-primary"
+        className={onDark ? "fill-gold" : "fill-primary"}
       />
 
       {/* medallion: knocks the star center back to surface color */}
-      <circle cx="24" cy="24" r="7" className="fill-card" />
+      <circle
+        cx="24"
+        cy="24"
+        r="7"
+        className={onDark ? "fill-[#0b2417]" : "fill-card"}
+      />
       {/* heritage gold core */}
       <circle cx="24" cy="24" r="3.4" className="fill-gold" />
 
