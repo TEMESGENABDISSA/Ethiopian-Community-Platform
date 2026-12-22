@@ -26,7 +26,7 @@ export default function ContactPage() {
             {inquiryTypes.map((text) => (
               <li
                 key={text}
-                className="rounded-2xl border border-border bg-card p-5 text-sm leading-6 text-muted-foreground shadow-sm"
+                className="rounded-2xl border border-border bg-card p-5 text-sm leading-6 text-muted-foreground shadow-card"
               >
                 {text}
               </li>

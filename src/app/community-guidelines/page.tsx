@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BulletList, LegalPage, PolicySection } from "@/components/features/LegalPage";
 import { siteConfig } from "@/lib/data/site";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Community Guidelines" };
 
@@ -177,7 +178,7 @@ export default function CommunityGuidelinesPage() {
         </p>
         <Link
           href="/cities"
-          className="mt-4 inline-flex min-h-10 items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
+          className={buttonVariants({ size: "sm", className: "mt-4" })}
         >
           Explore Cities
         </Link>

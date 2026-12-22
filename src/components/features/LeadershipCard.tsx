@@ -14,7 +14,7 @@ export function LeaderPortrait({
   return (
     <div
       className={cn(
-        "flex items-center justify-center rounded-full bg-gradient-to-br from-[#5EC8F8] via-[#2563EB] to-[#123FD8] font-display text-xl text-white",
+        "flex items-center justify-center rounded-full bg-primary font-display text-xl font-bold text-primary-foreground",
         className,
       )}
       aria-hidden="true"
@@ -32,7 +32,7 @@ export function LeadershipCard({
   return (
     <Link
       href={`/leadership/${leader.slug}`}
-      className="group flex flex-col items-center rounded-2xl border border-border bg-card p-8 text-center shadow-sm transition-shadow hover:shadow-md"
+      className="group flex flex-col items-center rounded-2xl border border-border bg-card p-8 text-center shadow-card transition-shadow hover:shadow-md"
     >
       <LeaderPortrait initials={leader.initials} className="h-24 w-24 text-2xl" />
       <h3 className="mt-5 text-lg font-semibold text-foreground">

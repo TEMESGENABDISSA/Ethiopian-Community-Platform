@@ -3,6 +3,7 @@ import { PageHero } from "@/components/features/PageHero";
 import { CityDirectory } from "@/components/features/CityDirectory";
 import { WorldExplorer } from "@/components/features/WorldExplorer";
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Cities" };
 
@@ -17,7 +18,7 @@ export default function CitiesPage() {
         <CityDirectory />
         <WorldExplorer />
 
-        <div className="mt-16 rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+        <div className="mt-16 rounded-2xl border border-border bg-card p-8 text-center shadow-card">
           <h2 className="text-xl font-semibold text-foreground">
             Don&apos;t see your city?
           </h2>
@@ -27,7 +28,7 @@ export default function CitiesPage() {
           </p>
           <Link
             href="/waitlist?intent=suggest-city"
-            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#5EC8F8_0%,#2563EB_55%,#123FD8_100%)] px-6 text-sm font-bold text-white shadow-[0_10px_22px_rgba(37,99,235,0.25)] transition-transform hover:-translate-y-px"
+            className={buttonVariants({ className: "mt-5" })}
           >
             Suggest a City
           </Link>

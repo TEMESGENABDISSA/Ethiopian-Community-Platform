@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/data/site";
 export function AppDownloadSection() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <div className="overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[#0F1F36] via-[#123FD8] to-[#2563EB] px-6 py-12 text-center text-white sm:px-12">
+      <div className="overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[#14201a] via-[#14532d] to-[#166534] px-6 py-12 text-center text-white sm:px-12">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Your Community, Connected
         </h2>
@@ -25,7 +25,7 @@ export function AppDownloadSection() {
             href={siteConfig.appStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#123FD8] transition-transform hover:-translate-y-px"
+            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-primary transition-transform hover:-translate-y-px"
           >
             <Apple className="h-5 w-5" aria-hidden="true" />
             Download for iPhone
@@ -37,7 +37,7 @@ export function AppDownloadSection() {
             href={siteConfig.playStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#123FD8] transition-transform hover:-translate-y-px"
+            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-primary transition-transform hover:-translate-y-px"
           >
             <Play className="h-5 w-5" aria-hidden="true" />
             Download for Android

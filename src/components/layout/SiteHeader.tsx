@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/branding/Logo";
+import { buttonVariants } from "@/components/ui/button";
 import { DesktopNavigation } from "@/components/layout/DesktopNavigation";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { siteConfig } from "@/lib/data/site";
@@ -13,7 +14,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/cities"
-            className="hidden min-h-10 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#5EC8F8_0%,#2563EB_55%,#123FD8_100%)] px-5 text-sm font-bold text-white shadow-[0_10px_22px_rgba(37,99,235,0.28)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_14px_30px_rgba(37,99,235,0.34)] sm:inline-flex"
+            className={buttonVariants({ size: "sm", className: "hidden sm:inline-flex" })}
           >
             Join Your City
           </Link>

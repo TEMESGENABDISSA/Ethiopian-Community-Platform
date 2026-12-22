@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShieldCheck, ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { CityArtwork } from "@/components/features/CityArtwork";
 
 function PhonePreview({ className }: { className?: string }) {
@@ -12,14 +13,14 @@ function PhonePreview({ className }: { className?: string }) {
         <div className="h-2 w-full rounded-full bg-slate-100" />
         <div className="h-2 w-5/6 rounded-full bg-slate-100" />
         <div className="flex items-center gap-2 pt-1">
-          <div className="h-7 w-7 rounded-full bg-gradient-to-br from-[#5EC8F8] to-[#123FD8]" />
+          <div className="h-7 w-7 rounded-full bg-primary" />
           <div className="flex-1 space-y-1.5">
             <div className="h-2 w-3/4 rounded-full bg-slate-200" />
             <div className="h-1.5 w-1/2 rounded-full bg-slate-100" />
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="h-7 w-7 rounded-full bg-gradient-to-br from-[#5EC8F8] to-[#123FD8]" />
+          <div className="h-7 w-7 rounded-full bg-primary" />
           <div className="flex-1 space-y-1.5">
             <div className="h-2 w-2/3 rounded-full bg-slate-200" />
             <div className="h-1.5 w-2/5 rounded-full bg-slate-100" />
@@ -36,7 +37,7 @@ function HeroVisual() {
       className="relative mx-auto hidden min-h-[420px] w-full max-w-md items-center justify-center sm:flex lg:max-w-none"
       aria-hidden="true"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(94,200,248,0.25),transparent_60%),radial-gradient(circle_at_75%_70%,rgba(37,99,235,0.18),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(201,162,39,0.22),transparent_60%),radial-gradient(circle_at_75%_70%,rgba(22,101,52,0.16),transparent_60%)]" />
       <div className="relative rotate-[-6deg] opacity-90">
         <PhonePreview />
       </div>
@@ -68,7 +69,7 @@ export function HeroSection() {
           <div className="mt-8 flex justify-center lg:justify-start">
             <Link
               href="/cities"
-              className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#5EC8F8_0%,#2563EB_55%,#123FD8_100%)] px-7 py-3.5 text-base font-bold text-white shadow-[0_14px_30px_rgba(37,99,235,0.28)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_38px_rgba(37,99,235,0.34)]"
+              className={buttonVariants({ size: "lg", className: "group px-8" })}
             >
               Join Your City Community
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

@@ -79,7 +79,7 @@ export default async function LeaderPage({
         </section>
 
         {leader.quote && (
-          <blockquote className="mt-10 rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+          <blockquote className="mt-10 rounded-2xl border border-border bg-card p-8 text-center shadow-card">
             <Quote className="mx-auto h-6 w-6 text-primary/60" aria-hidden="true" />
             <p className="mt-3 text-lg font-medium italic text-foreground">
               “{leader.quote}”

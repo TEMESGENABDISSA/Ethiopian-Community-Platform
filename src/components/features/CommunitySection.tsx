@@ -60,7 +60,7 @@ export function CommunitySection() {
         {features.map((f) => (
           <div
             key={f.title}
-            className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+            className="rounded-2xl border border-border bg-card p-6 shadow-card"
           >
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-primary">
               <f.icon className="h-5 w-5" />
@@ -113,7 +113,7 @@ export function MissionSection() {
           {pillars.map((p) => (
             <div
               key={p.title}
-              className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+              className="rounded-2xl border border-border bg-card p-6 shadow-card"
             >
               <h3 className="text-base font-semibold text-foreground">
                 {p.title}

@@ -5,7 +5,11 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/components/ui/toast";
 
 const waitlistSchema = z.object({
   fullName: z.string().min(2, "Please enter your name"),
@@ -23,13 +27,14 @@ const waitlistSchema = z.object({
 
 type WaitlistValues = z.infer<typeof waitlistSchema>;
 
-const inputClass =
-  "min-h-11 w-full rounded-xl border border-input bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return <p className="mt-1 text-xs text-destructive">{message}</p>;
 }
+
+const consentRow =
+  "flex items-start gap-3 text-sm text-muted-foreground";
+const consentInput = "mt-0.5 h-4 w-4 rounded border-input";
 
 export function WaitlistForm({
   defaultCity,
@@ -39,6 +44,7 @@ export function WaitlistForm({
   defaultCountry?: string;
 }) {
   const [submitted, setSubmitted] = useState(false);
+  const { toast } = useToast();
   const {
     register,
     handleSubmit,
@@ -59,11 +65,12 @@ export function WaitlistForm({
   function onSubmit() {
     // Backend submission is wired in the backend phase; keep the UI honest.
     setSubmitted(true);
+    toast("Waitlist backend isn't connected yet — your entry wasn't saved.", "info");
   }
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+      <Card className="p-8 text-center">
         <h3 className="text-lg font-semibold text-foreground">
           You&apos;re on the list — almost.
         </h3>
@@ -72,85 +79,70 @@ export function WaitlistForm({
           {defaultCity ? `${defaultCity}` : "Smunicent"} has been noted; the
           live waitlist ships with the backend phase.
         </p>
-      </div>
+      </Card>
     );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8"
-      noValidate
-    >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="wl-name" className="mb-1.5 block text-sm font-medium text-foreground">
-            Full name
-          </label>
-          <input id="wl-name" className={inputClass} placeholder="Your name" {...register("fullName")} />
-          <FieldError message={errors.fullName?.message} />
+    <Card className="p-6 sm:p-8" >
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <Label htmlFor="wl-name">Full name</Label>
+            <Input id="wl-name" placeholder="Your name" {...register("fullName")} />
+            <FieldError message={errors.fullName?.message} />
+          </div>
+          <div>
+            <Label htmlFor="wl-email">Email</Label>
+            <Input id="wl-email" type="email" placeholder="you@example.com" {...register("email")} />
+            <FieldError message={errors.email?.message} />
+          </div>
+          <div>
+            <Label htmlFor="wl-city">City</Label>
+            <Input id="wl-city" placeholder="e.g. Dallas" {...register("city")} />
+            <FieldError message={errors.city?.message} />
+          </div>
+          <div>
+            <Label htmlFor="wl-country">Country</Label>
+            <Input id="wl-country" placeholder="e.g. United States" {...register("country")} />
+            <FieldError message={errors.country?.message} />
+          </div>
         </div>
+
+        <label className={consentRow}>
+          <input type="checkbox" className={consentInput} {...register("updates")} />
+          <span>I would also like to receive optional Smunicent product and early-access updates.</span>
+        </label>
+
         <div>
-          <label htmlFor="wl-email" className="mb-1.5 block text-sm font-medium text-foreground">
-            Email
+          <label className={consentRow}>
+            <input type="checkbox" className={consentInput} {...register("adult")} />
+            <span>I confirm that I am at least 18 years old.</span>
           </label>
-          <input id="wl-email" type="email" className={inputClass} placeholder="you@example.com" {...register("email")} />
-          <FieldError message={errors.email?.message} />
+          <FieldError message={errors.adult?.message} />
         </div>
+
         <div>
-          <label htmlFor="wl-city" className="mb-1.5 block text-sm font-medium text-foreground">
-            City
+          <label className={consentRow}>
+            <input type="checkbox" className={consentInput} {...register("consent")} />
+            <span>
+              I have read and understand the{" "}
+              <Link href="/privacy" className="font-medium text-primary hover:underline">Privacy Policy</Link>{" "}
+              and{" "}
+              <Link href="/terms" className="font-medium text-primary hover:underline">Terms of Use</Link>.
+            </span>
           </label>
-          <input id="wl-city" className={inputClass} placeholder="e.g. Dallas" {...register("city")} />
-          <FieldError message={errors.city?.message} />
+          <FieldError message={errors.consent?.message} />
         </div>
-        <div>
-          <label htmlFor="wl-country" className="mb-1.5 block text-sm font-medium text-foreground">
-            Country
-          </label>
-          <input id="wl-country" className={inputClass} placeholder="e.g. United States" {...register("country")} />
-          <FieldError message={errors.country?.message} />
-        </div>
-      </div>
 
-      <label className="flex items-start gap-3 text-sm text-muted-foreground">
-        <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-input" {...register("updates")} />
-        <span>I would also like to receive optional Smunicent product and early-access updates.</span>
-      </label>
-
-      <label className="flex items-start gap-3 text-sm text-muted-foreground">
-        <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-input" {...register("adult")} />
-        <span>I confirm that I am at least 18 years old.</span>
-      </label>
-      {errors.adult && <FieldError message={errors.adult.message} />}
-
-      <label className="flex items-start gap-3 text-sm text-muted-foreground">
-        <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-input" {...register("consent")} />
-        <span>
-          I have read and understand the{" "}
-          <Link href="/privacy" className="font-medium text-primary hover:underline">Privacy Policy</Link>{" "}
-          and{" "}
-          <Link href="/terms" className="font-medium text-primary hover:underline">Terms of Use</Link>.
-        </span>
-      </label>
-      {errors.consent && <FieldError message={errors.consent.message} />}
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className={cn(
-          "inline-flex min-h-12 w-full items-center justify-center rounded-xl px-6 text-base font-bold text-white",
-          "bg-[linear-gradient(135deg,#5EC8F8_0%,#2563EB_55%,#123FD8_100%)] shadow-[0_14px_30px_rgba(37,99,235,0.28)]",
-          "transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_38px_rgba(37,99,235,0.34)] disabled:opacity-60",
-        )}
-      >
-        Join the Waitlist
-      </button>
-      <p className="text-center text-xs leading-5 text-muted-foreground">
-        By submitting, you agree that Smunicent may use this information to
-        manage your city interest and send updates about the selected city.
-      </p>
-    </form>
+        <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+          Join the Waitlist
+        </Button>
+        <p className="text-center text-xs leading-5 text-muted-foreground">
+          By submitting, you agree that Smunicent may use this information to
+          manage your city interest and send updates about the selected city.
+        </p>
+      </form>
+    </Card>
   );
 }
-

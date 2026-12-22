@@ -4,6 +4,7 @@ import { PageHero } from "@/components/features/PageHero";
 import { SectionHeading } from "@/components/features/SectionHeading";
 import { LeadershipSection } from "@/components/features/LeadershipCard";
 import { Quote } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -92,7 +93,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <blockquote className="mt-10 rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+        <blockquote className="mt-10 rounded-2xl border border-border bg-card p-8 text-center shadow-card">
           <Quote className="mx-auto h-6 w-6 text-primary/60" aria-hidden="true" />
           <p className="mt-3 text-lg font-medium italic text-foreground">
             “Small acts of support can grow into meaningful change.”
@@ -112,7 +113,7 @@ export default function AboutPage() {
           subtitle="Smunicent is being built to make connection, support, and opportunity more accessible across the diaspora."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+          <div className="rounded-2xl border border-border bg-card p-8 shadow-card">
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">
               Our Mission
             </p>
@@ -122,7 +123,7 @@ export default function AboutPage() {
               build stronger local and global connections.
             </p>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+          <div className="rounded-2xl border border-border bg-card p-8 shadow-card">
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">
               Our Vision
             </p>
@@ -141,7 +142,7 @@ export default function AboutPage() {
           {builtOn.map((item) => (
             <div
               key={item.title}
-              className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm"
+              className="rounded-2xl border border-border bg-card p-6 text-center shadow-card"
             >
               <h4 className="font-semibold text-foreground">{item.title}</h4>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -159,7 +160,7 @@ export default function AboutPage() {
             {steps.map((step) => (
               <div
                 key={step.title}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+                className="rounded-2xl border border-border bg-card p-6 shadow-card"
               >
                 <h3 className="font-semibold text-foreground">{step.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -171,7 +172,7 @@ export default function AboutPage() {
           <div className="mt-10 text-center">
             <Link
               href="/cities"
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#5EC8F8_0%,#2563EB_55%,#123FD8_100%)] px-6 text-sm font-bold text-white shadow-[0_10px_22px_rgba(37,99,235,0.25)] transition-transform hover:-translate-y-px"
+              className={buttonVariants({ size: "sm" })}
             >
               Explore Cities
             </Link>
@@ -185,7 +186,7 @@ export default function AboutPage() {
           {trustCards.map((card) => (
             <div
               key={card.title}
-              className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+              className="rounded-2xl border border-border bg-card p-6 shadow-card"
             >
               <h3 className="font-semibold text-foreground">{card.title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">

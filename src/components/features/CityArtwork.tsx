@@ -16,7 +16,7 @@ export function CityArtwork({
   for (let i = 0; i < name.length; i++) {
     hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   }
-  const hue = 205 + (hash % 30); // stay in the blue family
+  const hue = 130 + (hash % 45); // green-gold heritage family
   const initial = name.charAt(0).toUpperCase();
 
   return (

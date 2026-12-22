@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
-import { Sora, Audiowide, Geist_Mono } from "next/font/google";
+import { Sora, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ToastProvider } from "@/components/ui/toast";
 import "./globals.css";
 
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
-});
-
-const audiowide = Audiowide({
-  variable: "--font-audiowide",
-  subsets: ["latin"],
-  weight: "400",
 });
 
 const geistMono = Geist_Mono({
@@ -33,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${audiowide.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${sora.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <a
@@ -43,9 +38,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <SiteHeader />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
+        <ToastProvider>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+        </ToastProvider>
         <SiteFooter />
       </body>
     </html>

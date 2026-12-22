@@ -10,7 +10,7 @@ export function TestimonialCard({
   name: string;
 }) {
   return (
-    <figure className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <figure className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card">
       <Quote className="h-6 w-6 text-primary/60" aria-hidden="true" />
       <blockquote className="mt-3 flex-1 text-sm leading-6 text-foreground">
         “{quote}”

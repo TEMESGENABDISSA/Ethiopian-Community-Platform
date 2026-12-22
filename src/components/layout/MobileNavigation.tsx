@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { mainNav } from "@/lib/data/site";
-import { cn } from "@/lib/utils";
+import { Dialog } from "@/components/ui/dialog";
+import { mainNav, siteConfig } from "@/lib/data/site";
+import { buttonVariants } from "@/components/ui/button";
 
 export function MobileNavigation() {
   const [open, setOpen] = useState(false);
@@ -20,29 +21,48 @@ export function MobileNavigation() {
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
-      {open && (
-        <nav
-          aria-label="Mobile"
-          className="absolute inset-x-0 top-full border-b border-border bg-background/95 backdrop-blur"
-        >
-          <ul className="space-y-1 px-4 py-4">
+      <Dialog open={open} onOpenChange={setOpen} label="Site navigation">
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
+          <span className="text-sm font-semibold text-foreground">
+            Menu
+          </span>
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-foreground hover:bg-accent"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <nav aria-label="Mobile">
+          <ul className="space-y-1 px-4 py-5">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={cn(
-                    "block rounded-lg px-3 py-2.5 text-base font-medium",
-                    "text-foreground transition-colors hover:bg-accent",
-                  )}
+                  className="block rounded-lg px-3 py-2.5 text-base font-medium text-foreground transition-colors hover:bg-accent"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
+            <li className="pt-3">
+              <Link
+                href="/cities"
+                onClick={() => setOpen(false)}
+                className={buttonVariants({ size: "lg", className: "w-full" })}
+              >
+                Join Your City
+              </Link>
+            </li>
           </ul>
+          <p className="px-4 pb-5 text-xs text-muted-foreground">
+            {siteConfig.tagline}
+          </p>
         </nav>
-      )}
+      </Dialog>
     </div>
   );
 }
