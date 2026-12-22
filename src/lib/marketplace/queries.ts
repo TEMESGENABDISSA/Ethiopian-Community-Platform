@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "next-intl/server";
 import { pickI18n, type I18n } from "@/lib/community/i18n";
+import { sanitizeSearch } from "@/lib/search";
 
 export const MARKET_PAGE_SIZE = 12;
 
@@ -62,9 +63,10 @@ export async function getEvents(opts: {
   }
   if (opts.category) query = query.eq("category_id", opts.category);
   if (opts.city) query = query.eq("cities.slug", opts.city);
-  if (opts.q) {
+  const q = sanitizeSearch(opts.q);
+  if (q) {
     query = query.or(
-      `title_i18n->>en.ilike.%${opts.q}%,title_i18n->>am.ilike.%${opts.q}%,description_i18n->>en.ilike.%${opts.q}%`,
+      `title_i18n->>en.ilike.%${q}%,title_i18n->>am.ilike.%${q}%,description_i18n->>en.ilike.%${q}%`,
     );
   }
 
@@ -262,9 +264,10 @@ export async function getBusinesses(opts: {
 
   if (opts.category) query = query.eq("category_id", opts.category);
   if (opts.city) query = query.eq("cities.slug", opts.city);
-  if (opts.q) {
+  const q = sanitizeSearch(opts.q);
+  if (q) {
     query = query.or(
-      `name_i18n->>en.ilike.%${opts.q}%,name_i18n->>am.ilike.%${opts.q}%,description_i18n->>en.ilike.%${opts.q}%`,
+      `name_i18n->>en.ilike.%${q}%,name_i18n->>am.ilike.%${q}%,description_i18n->>en.ilike.%${q}%`,
     );
   }
 

@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "next-intl/server";
 import { pickI18n, type I18n } from "@/lib/community/i18n";
+import { sanitizeSearch } from "@/lib/search";
 
 export const JOBS_PAGE_SIZE = 12;
 
@@ -109,9 +110,10 @@ export async function getJobs(opts: {
   if (jobIds) query = query.in("id", jobIds);
   if (opts.type) query = query.eq("type", opts.type);
   if (opts.workMode) query = query.eq("work_mode", opts.workMode);
-  if (opts.q) {
+  const q = sanitizeSearch(opts.q);
+  if (q) {
     query = query.or(
-      `title_i18n->>en.ilike.%${opts.q}%,title_i18n->>am.ilike.%${opts.q}%,description_i18n->>en.ilike.%${opts.q}%`,
+      `title_i18n->>en.ilike.%${q}%,title_i18n->>am.ilike.%${q}%,description_i18n->>en.ilike.%${q}%`,
     );
   }
 

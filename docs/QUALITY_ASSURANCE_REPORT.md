@@ -113,8 +113,8 @@ The 11 skipped workflows (registration, login, profile edit, community join, pos
 
 1. **⛔ BLOCKER: Migrations `0001`–`0007` unapplied.** Every DB-backed feature returns empty states; no end-to-end workflow has been executed. Requires `supabase login` + `db push`, or pasting migrations into the SQL Editor. **Until then, treat all data features as unverified.**
 2. **Soft-404s:** under Cache Components PPR, `notFound()` renders the not-found UI + `noindex` but the HTTP status stays 200 (shell flushes before the dynamic hole resolves). SEO impact is mitigated by `noindex`; a hard-404 would require restructuring dynamic routes.
-3. **Middleware edge protection covers only `/account`.** All other protected routes rely on server-component checks (verified working). Defense-in-depth opportunity: extend the middleware matcher.
-4. **Search-input escaping:** community/marketplace/culture `.or()` ilike filters interpolate raw user input — PostgREST metacharacters (`%`, `,`, `(`, `)`) aren't escaped. Low exploitability, worth a sanitize helper.
+3. ~~Middleware edge protection covers only `/account`.~~ **FIXED (post-audit):** middleware now guards all protected routes (`/messages`, `/notifications`, `/moderation`, `/admin`, `/candidate`, `/employer`, `/business/mine`, `/jobs/new|applications|saved`, `/businesses/new`, `/promotions/new`, `/culture/submit`, and `*/edit` routes) with locale-aware 307 redirects — verified via curl on all 17 paths.
+4. ~~Search-input escaping~~ **FIXED (post-audit):** `sanitizeSearch()` (`src/lib/search.ts`) strips PostgREST structural chars (`,`, `(`, `)`) and caps length; applied to all `.or()` ilike filters in community, marketplace, jobs, culture, admin, and message-user search.
 5. **No custom `loading.tsx`** on public routes (Suspense fallbacks exist on admin/community; instant-nav pages show no skeleton).
 6. **Amharic copy is machine-assisted** — fluent but should get native-speaker review before launch, especially legal pages (which intentionally remain English-authoritative).
 7. **No visual regression / accessibility audit** — axe-core or similar not yet run; manual screen-reader check recommended.

@@ -5,6 +5,39 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const intlMiddleware = createMiddleware(routing);
 
+// Routes that require an authenticated session. Matching is done on the
+// locale-stripped path so both /x and /en/x, /am/x forms are covered.
+const PROTECTED_PREFIXES = [
+  "/account",
+  "/messages",
+  "/notifications",
+  "/moderation",
+  "/admin",
+  "/candidate",
+  "/employer",
+  "/business/mine",
+  "/jobs/new",
+  "/jobs/applications",
+  "/jobs/saved",
+  "/businesses/new",
+  "/promotions/new",
+  "/culture/submit",
+];
+
+// Dynamic edit/manage routes: /jobs/<id>/edit, /events/<id>/edit,
+// /businesses/<slug>/edit, /promotions/<id>/edit
+const PROTECTED_PATTERNS = [
+  /^\/(jobs|events|businesses|promotions)\/[^/]+\/edit$/,
+];
+
+function isProtectedPath(barePath: string): boolean {
+  return (
+    PROTECTED_PREFIXES.some(
+      (p) => barePath === p || barePath.startsWith(`${p}/`),
+    ) || PROTECTED_PATTERNS.some((re) => re.test(barePath))
+  );
+}
+
 export default async function middleware(request: NextRequest) {
   // Refresh the Supabase session cookie on every request, then let
   // next-intl handle locale routing on the resulting response.
@@ -35,14 +68,13 @@ export default async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Protected routes: redirect unauthenticated users to login.
   const { pathname } = request.nextUrl;
-  const isProtected =
-    pathname === "/account" || /^\/(am|en)\/account/.test(pathname);
-  if (isProtected && !user) {
-    const localePrefix = pathname.startsWith("/am") ? "/am" : "";
+  const barePath = pathname.replace(/^\/(en|am)(?=\/|$)/, "") || "/";
+
+  if (isProtectedPath(barePath) && !user) {
+    const localePrefix = pathname.match(/^\/(en|am)(?=\/|$)/)?.[0] ?? "";
     const loginUrl = new URL(`${localePrefix}/login`, request.url);
-    loginUrl.searchParams.set("next", "/account");
+    loginUrl.searchParams.set("next", pathname);
     const redirectResponse = NextResponse.redirect(loginUrl);
     supabaseResponse.cookies.getAll().forEach((cookie) => {
       redirectResponse.cookies.set(cookie);

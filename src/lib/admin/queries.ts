@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "next-intl/server";
 import type { I18n } from "@/lib/community/i18n";
 import { pickI18n } from "@/lib/community/i18n";
+import { sanitizeSearch } from "@/lib/search";
 
 export const ADMIN_PAGE_SIZE = 20;
 
@@ -109,7 +110,7 @@ export type AdminUser = {
   roles: string[];
 };
 
-export async function searchAdminUsers(q: string, page = 1) {
+export async function searchAdminUsers(q0: string, page = 1) {
   const supabase = await createClient();
   const locale = await getLocale();
   const from = (page - 1) * ADMIN_PAGE_SIZE;
@@ -122,7 +123,8 @@ export async function searchAdminUsers(q: string, page = 1) {
     )
     .order("created_at", { ascending: false })
     .range(from, from + ADMIN_PAGE_SIZE - 1);
-  if (q.trim()) {
+  const q = sanitizeSearch(q0);
+  if (q) {
     query = query.or(`display_name.ilike.%${q}%,username.ilike.%${q}%`);
   }
   const { data, count } = await query;

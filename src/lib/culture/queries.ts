@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "next-intl/server";
 import { pickI18n, type I18n } from "@/lib/community/i18n";
+import { sanitizeSearch } from "@/lib/search";
 
 export const CULTURE_PAGE_SIZE = 12;
 export const ADMIN_CULTURE_PAGE_SIZE = 20;
@@ -152,9 +153,10 @@ export async function getCultureArticles(opts: {
     query = query.eq("culture_categories.slug", opts.category);
   }
   if (opts.featured) query = query.eq("featured", true);
-  if (opts.q) {
+  const q = sanitizeSearch(opts.q);
+  if (q) {
     query = query.or(
-      `title_i18n->>en.ilike.%${opts.q}%,title_i18n->>am.ilike.%${opts.q}%,excerpt_i18n->>en.ilike.%${opts.q}%,excerpt_i18n->>am.ilike.%${opts.q}%`,
+      `title_i18n->>en.ilike.%${q}%,title_i18n->>am.ilike.%${q}%,excerpt_i18n->>en.ilike.%${q}%,excerpt_i18n->>am.ilike.%${q}%`,
     );
   }
 

@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "next-intl/server";
 import { pickI18n, type I18n } from "./i18n";
+import { sanitizeSearch } from "@/lib/search";
 
 export const PAGE_SIZE = 20;
 
@@ -94,9 +95,10 @@ export async function getCommunities(opts: {
 
   if (opts.type) query = query.eq("type", opts.type);
   if (opts.citySlug) query = query.eq("cities.slug", opts.citySlug);
-  if (opts.q) {
+  const q = sanitizeSearch(opts.q);
+  if (q) {
     query = query.or(
-      `name_i18n->>en.ilike.%${opts.q}%,name_i18n->>am.ilike.%${opts.q}%`,
+      `name_i18n->>en.ilike.%${q}%,name_i18n->>am.ilike.%${q}%`,
     );
   }
 
@@ -195,9 +197,10 @@ export async function getCommunityPosts(
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
 
   if (opts.type) query = query.eq("type", opts.type);
-  if (opts.q) {
+  const q = sanitizeSearch(opts.q);
+  if (q) {
     query = query.or(
-      `title_i18n->>en.ilike.%${opts.q}%,title_i18n->>am.ilike.%${opts.q}%,body_i18n->>en.ilike.%${opts.q}%,body_i18n->>am.ilike.%${opts.q}%`,
+      `title_i18n->>en.ilike.%${q}%,title_i18n->>am.ilike.%${q}%,body_i18n->>en.ilike.%${q}%,body_i18n->>am.ilike.%${q}%`,
     );
   }
 

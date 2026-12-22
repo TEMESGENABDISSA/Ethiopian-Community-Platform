@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "next-intl/server";
 import { pickI18n, type I18n } from "@/lib/community/i18n";
+import { sanitizeSearch } from "@/lib/search";
 
 export const MESSAGES_PAGE_SIZE = 30;
 
@@ -255,12 +256,13 @@ export async function getUnreadNotificationCount(supabase: Supabase) {
   return count ?? 0;
 }
 
-export async function searchUsers(q: string) {
+export async function searchUsers(q0: string) {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user || !q.trim()) return [];
+  const q = sanitizeSearch(q0);
+  if (!user || !q) return [];
   const { data } = await supabase
     .from("public_profiles")
     .select("id, display_name, username, avatar_path")
