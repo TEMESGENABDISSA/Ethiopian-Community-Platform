@@ -1,7 +1,8 @@
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
 import { ShieldCheck, ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { CityArtwork } from "@/components/features/CityArtwork";
+import { useTranslations } from "next-intl";
 
 function PhonePreview({ className }: { className?: string }) {
   return (
@@ -55,23 +56,23 @@ function HeroVisual() {
 }
 
 export function HeroSection() {
+  const t = useTranslations("home");
   return (
     <section className="relative overflow-hidden border-b border-border/60">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:pb-24 lg:pt-24">
         <div className="text-center lg:text-left">
           <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-6xl">
-            Your Digital Homeland
+            {t("heroTitle")}
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8 lg:mx-0">
-            A city-based Habesha community platform. Share posts, join city
-            conversations, discover people and businesses, and help one another.
+            {t("heroSubtitle")}
           </p>
           <div className="mt-8 flex justify-center lg:justify-start">
             <Link
               href="/cities"
               className={buttonVariants({ size: "lg", className: "group px-8" })}
             >
-              Join Your City Community
+              {t("heroCta")}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
@@ -85,8 +86,7 @@ export function HeroSection() {
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </div>
           <p className="text-left text-sm leading-6 text-muted-foreground sm:text-base">
-            One community. Many cities. Find your city. Connect locally. Grow
-            together.
+            {t("heroBadge")}
           </p>
         </div>
       </div>

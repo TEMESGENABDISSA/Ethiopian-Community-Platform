@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { cities, type City } from "@/lib/data/cities";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,7 @@ interface CountryGroup {
 }
 
 export function WorldExplorer() {
+  const t = useTranslations("cities");
   const [selected, setSelected] = useState<string | null>(null);
 
   const groups = useMemo<CountryGroup[]>(() => {
@@ -33,11 +35,10 @@ export function WorldExplorer() {
   return (
     <div className="mt-12">
       <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-        Smunicent Around the World
+        {t("worldTitle")}
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Explore the cities where Smunicent communities are currently active.
-        Select a country to see its active cities.
+        {t("worldSubtitle")}
       </p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.4fr]">
@@ -57,8 +58,7 @@ export function WorldExplorer() {
               >
                 {g.country}
                 <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
-                  {g.cities.length}{" "}
-                  {g.cities.length === 1 ? "community" : "communities"}
+                  {g.cities.length} {g.cities.length === 1 ? t("communitySingular") : t("communityPlural")}
                 </span>
               </button>
             </li>
@@ -82,7 +82,7 @@ export function WorldExplorer() {
             ))}
           </ul>
           <p className="mt-6 text-sm text-muted-foreground">
-            {activeCount} active cities across {countryCount} countries
+            {t("stats", { active: activeCount, countries: countryCount })}
           </p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
 import { Emblem } from "@/components/branding/Emblem";
 import { Wordmark } from "@/components/branding/Wordmark";
 import { siteConfig } from "@/lib/data/site";

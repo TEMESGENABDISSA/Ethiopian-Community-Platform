@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { PageHero } from "@/components/features/PageHero";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +43,8 @@ export function LegalPage({
   lastUpdated?: string;
   children: ReactNode;
 }) {
+  const t = useTranslations("legal");
+  const locale = useLocale();
   return (
     <>
       <PageHero title={title} subtitle={subtitle} />
@@ -53,8 +56,16 @@ export function LegalPage({
       >
         {lastUpdated && (
           <p className="mb-8 text-sm text-muted-foreground">
-            Last updated {lastUpdated}
+            {t("lastUpdated", { date: lastUpdated })}
           </p>
+        )}
+        {locale !== "en" && (
+          <div className="mb-10 rounded-xl border border-border bg-accent/50 p-4 text-sm leading-6 text-muted-foreground">
+            <p className="font-semibold text-foreground">
+              {t("englishNoticeTitle")}
+            </p>
+            <p className="mt-1">{t("englishNoticeBody")}</p>
+          </div>
         )}
         {children}
       </article>

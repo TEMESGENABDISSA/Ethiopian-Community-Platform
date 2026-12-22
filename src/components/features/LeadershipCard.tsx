@@ -1,5 +1,6 @@
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { SectionHeading } from "@/components/features/SectionHeading";
 import { leaders } from "@/lib/data/leadership";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,8 @@ export function LeadershipCard({
 }: {
   leader: (typeof leaders)[number];
 }) {
+  const t = useTranslations("leaders");
+  const tHome = useTranslations("home");
   return (
     <Link
       href={`/leadership/${leader.slug}`}
@@ -38,28 +41,28 @@ export function LeadershipCard({
       <h3 className="mt-5 text-lg font-semibold text-foreground">
         {leader.name}
       </h3>
-      <p className="mt-1 text-sm font-medium text-primary">{leader.role}</p>
+      <p className="mt-1 text-sm font-medium text-primary">
+        {t(`${leader.slug}.role`)}
+      </p>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
-        {leader.bio}
+        {t(`${leader.slug}.bio`)}
       </p>
       <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:underline">
-        View Profile
+        {tHome("viewProfile")}
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </span>
     </Link>
   );
 }
 
-export function LeadershipSection({
-  title = "Meet our leadership team",
-  subtitle = "Smunicent is led by a team bringing together community vision, technology, and growth strategy.",
-}: {
-  title?: string;
-  subtitle?: string;
-}) {
+export function LeadershipSection() {
+  const t = useTranslations("home");
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <SectionHeading title={title} subtitle={subtitle} />
+      <SectionHeading
+        title={t("leadershipTitle")}
+        subtitle={t("leadershipSubtitle")}
+      />
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {leaders.map((leader) => (
           <LeadershipCard key={leader.slug} leader={leader} />

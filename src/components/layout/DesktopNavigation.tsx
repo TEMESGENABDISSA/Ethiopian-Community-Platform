@@ -1,11 +1,13 @@
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 import { mainNav } from "@/lib/data/site";
 
-export function DesktopNavigation({
+export async function DesktopNavigation({
   className,
 }: {
   className?: string;
 }) {
+  const t = await getTranslations("nav");
   return (
     <nav aria-label="Primary" className={className}>
       <ul className="flex items-center gap-1">
@@ -15,7 +17,7 @@ export function DesktopNavigation({
               href={item.href}
               className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
-              {item.label}
+              {t(item.key)}
             </Link>
           </li>
         ))}

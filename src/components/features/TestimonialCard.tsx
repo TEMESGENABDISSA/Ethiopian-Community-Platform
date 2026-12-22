@@ -1,4 +1,5 @@
 import { Quote } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { SectionHeading } from "@/components/features/SectionHeading";
 import { testimonials } from "@/lib/data/testimonials";
 
@@ -23,17 +24,23 @@ export function TestimonialCard({
 }
 
 export function TestimonialsSection() {
+  const t = useTranslations("home");
+  const tq = useTranslations("testimonials");
   return (
     <section className="border-y border-border/60 bg-accent/40">
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading
-          eyebrow="Testimonials"
-          title="Feedback from members."
-          subtitle="Trusted local connection, practical support, and community that feels familiar wherever people live."
+          eyebrow={t("testimonialsEyebrow")}
+          title={t("testimonialsTitle")}
+          subtitle={t("testimonialsSubtitle")}
         />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <TestimonialCard key={t.name} quote={t.quote} name={t.name} />
+          {testimonials.map((item, i) => (
+            <TestimonialCard
+              key={item.name}
+              quote={tq(`q${i + 1}`)}
+              name={item.name}
+            />
           ))}
         </div>
       </div>

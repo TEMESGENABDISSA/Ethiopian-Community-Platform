@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import { CityArtwork } from "@/components/features/CityArtwork";
 import { Badge } from "@/components/ui/badge";
@@ -6,8 +6,10 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { joinHref, waitlistHref, type City } from "@/lib/data/cities";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 export function CityCard({ city }: { city: City }) {
+  const t = useTranslations("cities");
   const active = city.status === "active";
   const actionHref = active ? joinHref(city) : waitlistHref(city);
 
@@ -25,13 +27,13 @@ export function CityCard({ city }: { city: City }) {
             </p>
           </div>
           <Badge variant={active ? "success" : "secondary"}>
-            {active ? "Active" : "Coming Soon"}
+            {active ? t("activeBadge") : t("comingSoonBadge")}
           </Badge>
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
           {active && city.members
-            ? `Approx. ${city.members}+ members`
-            : "Coming soon"}
+            ? t("approxMembers", { count: city.members })
+            : t("comingSoon")}
         </p>
         <div className="mt-4 pt-1">
           {active ? (
@@ -42,7 +44,7 @@ export function CityCard({ city }: { city: City }) {
                 "w-full",
               )}
             >
-              Join
+              {t("join")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           ) : (
@@ -50,7 +52,7 @@ export function CityCard({ city }: { city: City }) {
               href={actionHref}
               className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "w-full")}
             >
-              Join Waitlist
+              {t("joinWaitlist")}
             </Link>
           )}
         </div>

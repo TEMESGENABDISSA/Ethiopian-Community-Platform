@@ -9,6 +9,7 @@ import {
   type CityStatus,
   type Region,
 } from "@/lib/data/cities";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 type Filter = Region | "All" | CityStatus;
@@ -17,6 +18,7 @@ const regionFilters: Filter[] = ["All", ...regions];
 const statusFilters: Filter[] = ["active", "coming-soon"];
 
 export function CityDirectory() {
+  const t = useTranslations("cities");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("All");
 
@@ -61,15 +63,15 @@ export function CityDirectory() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search cities"
-            aria-label="Search cities"
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchLabel")}
             className="min-h-11 w-full rounded-xl border border-input bg-card pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
         </div>
         <div
           className="flex flex-wrap gap-2"
           role="group"
-          aria-label="Filter cities"
+          aria-label={t("filterLabel")}
         >
           {regionFilters.map((f) => (
             <button
@@ -83,7 +85,7 @@ export function CityDirectory() {
                   : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground",
               )}
             >
-              {f === "All" ? "All" : f}
+              {f === "All" ? t("all") : t(`regions.${f}`)}
             </button>
           ))}
           <span className="mx-1 hidden h-6 w-px self-center bg-border sm:block" />
@@ -99,7 +101,7 @@ export function CityDirectory() {
                   : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground",
               )}
             >
-              {f === "active" ? "Active" : "Coming Soon"}
+              {f === "active" ? t("activeBadge") : t("comingSoonBadge")}
             </button>
           ))}
         </div>
@@ -107,12 +109,14 @@ export function CityDirectory() {
 
       {grouped.length === 0 ? (
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          No cities match your search.
+          {t("noResults")}
         </p>
       ) : (
         grouped.map(({ region, items }) => (
           <section key={region} className="mt-12">
-            <h2 className="text-xl font-semibold text-foreground">{region}</h2>
+            <h2 className="text-xl font-semibold text-foreground">
+              {t(`regions.${region}`)}
+            </h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {items.map((city) => (
                 <CityCard key={city.slug} city={city} />
@@ -123,7 +127,7 @@ export function CityDirectory() {
       )}
 
       <p className="mt-12 text-sm text-muted-foreground">
-        {activeCount} active cities across {countryCount} countries
+        {t("stats", { active: activeCount, countries: countryCount })}
       </p>
     </div>
   );

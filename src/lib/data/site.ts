@@ -23,23 +23,28 @@ export const siteConfig = {
 };
 
 export const mainNav = [
-  { label: "Home", href: "/" },
-  { label: "Cities", href: "/cities" },
-  { label: "About", href: "/about" },
-  { label: "Guidelines", href: "/community-guidelines" },
-  { label: "Waitlist", href: "/waitlist" },
-  { label: "Contact", href: "/contact" },
+  { key: "home", href: "/" },
+  { key: "cities", href: "/cities" },
+  { key: "communities", href: "/communities" },
+  { key: "culture", href: "/culture" },
+  { key: "events", href: "/events" },
+  { key: "businesses", href: "/businesses" },
+  { key: "promotions", href: "/promotions" },
+  { key: "about", href: "/about" },
+  { key: "guidelines", href: "/community-guidelines" },
+  { key: "waitlist", href: "/waitlist" },
+  { key: "contact", href: "/contact" },
 ] as const;
 
 export const footerNav = {
   navigate: mainNav,
   safetyLegal: [
-    { label: "Community Guidelines", href: "/community-guidelines" },
-    { label: "Safety & Reporting", href: "/safety" },
-    { label: "Child Safety Standards", href: "/child-safety" },
-    { label: "WhatsApp Notice", href: "/whatsapp-notice" },
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Delete Account", href: "/delete-account" },
-    { label: "Terms of Use", href: "/terms" },
+    { key: "guidelines", href: "/community-guidelines" },
+    { key: "safety", href: "/safety" },
+    { key: "childSafety", href: "/child-safety" },
+    { key: "whatsappNotice", href: "/whatsapp-notice" },
+    { key: "privacy", href: "/privacy" },
+    { key: "deleteAccount", href: "/delete-account" },
+    { key: "terms", href: "/terms" },
   ],
-};
+} as const;

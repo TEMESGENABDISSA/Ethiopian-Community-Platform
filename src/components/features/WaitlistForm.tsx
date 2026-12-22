@@ -1,31 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/toast";
-
-const waitlistSchema = z.object({
-  fullName: z.string().min(2, "Please enter your name"),
-  email: z.email("Enter a valid email address"),
-  city: z.string().min(1, "Tell us your city"),
-  country: z.string().min(1, "Tell us your country"),
-  updates: z.boolean(),
-  adult: z.literal(true, {
-    error: "You must be at least 18 years old",
-  }),
-  consent: z.literal(true, {
-    error: "Please accept the Privacy Policy and Terms of Use",
-  }),
-});
-
-type WaitlistValues = z.infer<typeof waitlistSchema>;
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
@@ -43,13 +28,30 @@ export function WaitlistForm({
   defaultCity?: string;
   defaultCountry?: string;
 }) {
+  const t = useTranslations("waitlist");
+  const tf = useTranslations("forms");
   const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
+
+  const waitlistSchema = z.object({
+    fullName: z.string().min(2, tf("required")),
+    email: z.email(tf("invalidEmail")),
+    city: z.string().min(1, tf("cityRequired")),
+    country: z.string().min(1, tf("countryRequired")),
+    updates: z.boolean(),
+    adult: z.literal(true, {
+      error: tf("adultRequired"),
+    }),
+    consent: z.literal(true, {
+      error: tf("consentTerms"),
+    }),
+  });
+
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<WaitlistValues>({
+  } = useForm<z.infer<typeof waitlistSchema>>({
     resolver: zodResolver(waitlistSchema),
     defaultValues: {
       fullName: "",
@@ -65,19 +67,17 @@ export function WaitlistForm({
   function onSubmit() {
     // Backend submission is wired in the backend phase; keep the UI honest.
     setSubmitted(true);
-    toast("Waitlist backend isn't connected yet — your entry wasn't saved.", "info");
+    toast(tf("backendPending"), "info");
   }
 
   if (submitted) {
     return (
       <Card className="p-8 text-center">
         <h3 className="text-lg font-semibold text-foreground">
-          You&apos;re on the list — almost.
+          {t("submittedTitle")}
         </h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Submissions aren&apos;t connected to a backend yet. Your interest in{" "}
-          {defaultCity ? `${defaultCity}` : "Smunicent"} has been noted; the
-          live waitlist ships with the backend phase.
+          {t("submittedBody", { city: defaultCity ?? "Smunicent" })}
         </p>
       </Card>
     );
@@ -88,36 +88,36 @@ export function WaitlistForm({
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <Label htmlFor="wl-name">Full name</Label>
-            <Input id="wl-name" placeholder="Your name" {...register("fullName")} />
+            <Label htmlFor="wl-name">{t("fullName")}</Label>
+            <Input id="wl-name" placeholder={t("fullNamePlaceholder")} {...register("fullName")} />
             <FieldError message={errors.fullName?.message} />
           </div>
           <div>
-            <Label htmlFor="wl-email">Email</Label>
-            <Input id="wl-email" type="email" placeholder="you@example.com" {...register("email")} />
+            <Label htmlFor="wl-email">{t("email")}</Label>
+            <Input id="wl-email" type="email" placeholder={t("emailPlaceholder")} {...register("email")} />
             <FieldError message={errors.email?.message} />
           </div>
           <div>
-            <Label htmlFor="wl-city">City</Label>
-            <Input id="wl-city" placeholder="e.g. Dallas" {...register("city")} />
+            <Label htmlFor="wl-city">{t("city")}</Label>
+            <Input id="wl-city" placeholder={t("cityPlaceholder")} {...register("city")} />
             <FieldError message={errors.city?.message} />
           </div>
           <div>
-            <Label htmlFor="wl-country">Country</Label>
-            <Input id="wl-country" placeholder="e.g. United States" {...register("country")} />
+            <Label htmlFor="wl-country">{t("country")}</Label>
+            <Input id="wl-country" placeholder={t("countryPlaceholder")} {...register("country")} />
             <FieldError message={errors.country?.message} />
           </div>
         </div>
 
         <label className={consentRow}>
           <input type="checkbox" className={consentInput} {...register("updates")} />
-          <span>I would also like to receive optional Smunicent product and early-access updates.</span>
+          <span>{t("updatesOptIn")}</span>
         </label>
 
         <div>
           <label className={consentRow}>
             <input type="checkbox" className={consentInput} {...register("adult")} />
-            <span>I confirm that I am at least 18 years old.</span>
+            <span>{t("adultConfirm")}</span>
           </label>
           <FieldError message={errors.adult?.message} />
         </div>
@@ -126,21 +126,28 @@ export function WaitlistForm({
           <label className={consentRow}>
             <input type="checkbox" className={consentInput} {...register("consent")} />
             <span>
-              I have read and understand the{" "}
-              <Link href="/privacy" className="font-medium text-primary hover:underline">Privacy Policy</Link>{" "}
-              and{" "}
-              <Link href="/terms" className="font-medium text-primary hover:underline">Terms of Use</Link>.
+              {t.rich("consent", {
+                privacy: () => (
+                  <Link href="/privacy" className="font-medium text-primary hover:underline">
+                    {t("privacyPolicy")}
+                  </Link>
+                ),
+                terms: () => (
+                  <Link href="/terms" className="font-medium text-primary hover:underline">
+                    {t("termsOfUse")}
+                  </Link>
+                ),
+              })}
             </span>
           </label>
           <FieldError message={errors.consent?.message} />
         </div>
 
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-          Join the Waitlist
+          {t("submit")}
         </Button>
         <p className="text-center text-xs leading-5 text-muted-foreground">
-          By submitting, you agree that Smunicent may use this information to
-          manage your city interest and send updates about the selected city.
+          {t("submitNote")}
         </p>
       </form>
     </Card>
